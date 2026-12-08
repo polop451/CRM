@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* RVP Account And System: โทนเดียวกับ rvpaccount.com
+   กรมท่า #0F172A, ฟ้า #0284C7 → น้ำเงิน #1E40AF (gradient), เขียว #059669, ทอง #F59E0B
+   ฟอนต์ Google Sans + Noto Sans Thai, ตัวเน้นแบบลายมือ Mali */
+@theme {
+  --font-sans: var(--font-google), var(--font-thai), system-ui, sans-serif;
+  --font-display: var(--font-google), var(--font-thai), system-ui, sans-serif;
+  --font-accent: var(--font-mali), var(--font-thai), sans-serif;
+
+  --color-canvas: #f8fafc;
+  --color-ink: #0f172a;
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+
+  --color-navy-700: #1e293b;
+  --color-navy-800: #0f172a;
+  --color-navy-900: #0a0f1d;
+
+  --color-brand-50: #f0f9ff;
+  --color-brand-100: #e0f2fe;
+  --color-brand-200: #bae6fd;
+  --color-brand-300: #7dd3fc;
+  --color-brand-400: #38bdf8;
+  --color-brand-500: #0284c7;
+  --color-brand-600: #0369a1;
+  --color-brand-700: #1e40af;
+  --color-brand-800: #1e3a8a;
+  --color-brand-900: #0b2246;
+
+  --shadow-soft: 0 4px 6px -1px rgb(15 23 42 / 0.06), 0 2px 4px -2px rgb(15 23 42 / 0.04);
+  --shadow-card: 0 10px 25px -3px rgb(15 23 42 / 0.08), 0 4px 10px -4px rgb(15 23 42 / 0.04);
+  --shadow-glow: 0 0 30px rgb(2 132 199 / 0.2);
+}
+
+*,
+::before,
+::after {
+  min-width: 0;
+}
+html {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+::selection {
+  background: var(--color-brand-200);
+}
+:focus-visible {
+  outline: 3px solid var(--color-brand-300);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .card {
+    @apply rounded-[20px] border border-line bg-white p-5 shadow-soft;
+  }
+  .btn,
+  .btn-primary,
+  .btn-soft,
+  .btn-ghost,
+  .btn-danger {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-[15px] font-semibold transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-linear-135 from-brand-700 to-brand-500 text-white shadow-[0_8px_20px_-6px_rgb(30_64_175/0.45)] hover:from-brand-800 hover:to-brand-600;
+  }
+  .btn-soft {
+    @apply bg-brand-50 text-brand-700 ring-1 ring-brand-100 hover:bg-brand-100;
+  }
+  .btn-ghost {
+    @apply border border-line bg-white text-ink hover:border-brand-200 hover:bg-brand-50;
+  }
+  .btn-danger {
+    @apply bg-rose-50 text-rose-700 ring-1 ring-rose-100 hover:bg-rose-100;
+  }
+  .input {
+    @apply min-h-11 w-full rounded-[14px] border border-line bg-white px-4 text-base outline-none transition placeholder:text-muted/70 focus:border-brand-500 focus:ring-4 focus:ring-brand-100;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[13px] font-medium whitespace-nowrap;
+  }
+  /* ป้ายมีจุดแบบหน้าเว็บบริษัท */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3.5 py-1.5 text-[13px] font-semibold text-brand-700;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply size-1.5 shrink-0 rounded-full bg-brand-500;
+  }
+  .table-cute {
+    @apply w-full border-separate border-spacing-0 text-[15px];
+  }
+  .table-cute th {
+    @apply border-b border-line px-3 py-2.5 text-left text-[13px] font-semibold text-muted;
+  }
+  .table-cute td {
+    @apply border-b border-line/70 px-3 py-3 align-middle;
+  }
+  .table-cute tr:last-child td {
+    @apply border-b-0;
+  }
+}
