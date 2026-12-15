@@ -7,7 +7,7 @@ import { supabaseAdmin, supabaseServer } from "@/lib/supabase/server";
 import { ACTIONS, type ActionKey } from "@/lib/workflow";
 import type { AnnualStage, Client, DocCategory, DocStatus, Role, TaxForm } from "@/lib/types";
 import { ANNUAL_STAGES, FORM_LABEL, INCOMING_CATS, OUTGOING_CATS, STAFF_ROLES } from "@/lib/types";
-import { fmtDate, monthName, money } from "@/lib/format";
+import { fmtDate, monthName, money, storagePath } from "@/lib/format";
 
 export type Result = { ok: boolean; message?: string };
 const ok = (message?: string): Result => ({ ok: true, message });
@@ -189,7 +189,7 @@ export async function uploadDocs(form: FormData): Promise<Result> {
     for (const f of files) {
       let file_path: string | null = null;
       if (sb) {
-        file_path = `${clientId}/${periodId ?? "general"}/${crypto.randomUUID()}-${f.name.replace(/[^\w.\-ก-๙]/g, "_")}`;
+        file_path = storagePath(clientId, periodId, f.name);
         const { error } = await sb.storage.from("documents").upload(file_path, f, { contentType: f.type });
         if (error) return fail(`อัปโหลดไม่สำเร็จ: ${error.message}`);
       }

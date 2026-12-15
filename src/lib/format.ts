@@ -49,3 +49,11 @@ export function daysUntil(isoDate: string) {
 
 export const iso = (y: number, m: number, d: number) =>
   `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+
+/** path ใน Supabase Storage (รับเฉพาะ ASCII) ชื่อไฟล์จริงภาษาไทยเก็บแยกใน documents.file_name */
+export const storagePath = (clientId: string, periodId: string | null, fileName: string) => {
+  const dot = fileName.lastIndexOf(".");
+  const ext = dot > 0 ? fileName.slice(dot + 1).toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 8) : "";
+  const base = (dot > 0 ? fileName.slice(0, dot) : fileName).replace(/[^A-Za-z0-9_-]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 60);
+  return `${clientId}/${periodId ?? "general"}/${crypto.randomUUID()}${base ? "-" + base : ""}${ext ? "." + ext : ""}`;
+};

@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { IS_DEMO, SITE_URL } from "@/lib/env";
+import { storagePath } from "@/lib/format";
 import { lineReply } from "@/lib/notify";
 import { supabaseRepo } from "@/lib/repo/supabase";
 import { supabaseAdmin } from "@/lib/supabase/server";
@@ -72,6 +73,7 @@ export async function POST(req: Request) {
         headers: { Authorization: `Bearer ${process.env.LINE_CHANNEL_ACCESS_TOKEN}` },
       });
       if (!res.ok) {
+        console.error("LINE content fetch failed", res.status, await res.text());
         await reply("ดาวน์โหลดไฟล์ไม่สำเร็จ ลองส่งอีกครั้ง");
         continue;
       }
@@ -79,9 +81,10 @@ export async function POST(req: Request) {
       const ext = type.includes("pdf") ? "pdf" : type.includes("png") ? "png" : "jpg";
       const name = ev.message!.fileName ?? `LINE-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, "")}.${ext}`;
       const period = (await repo.listPeriods({ clientId: client.id })).find((p) => p.status !== "closed");
-      const path = `${client.id}/${period?.id ?? "general"}/${crypto.randomUUID()}-${name.replace(/[^\w.\-ก-๙]/g, "_")}`;
+      const path = storagePath(client.id, period?.id ?? null, name);
       const up = await admin.storage.from("documents").upload(path, await res.arrayBuffer(), { contentType: type });
       if (up.error) {
+        console.error("LINE upload failed", up.error.message);
         await reply("บันทึกไฟล์ไม่สำเร็จ สำนักงานจะตรวจสอบให้");
         continue;
       }
